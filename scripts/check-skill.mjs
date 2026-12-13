@@ -34,9 +34,14 @@ const fail = (msg) => failures.push(msg);
 function scanCopy(file) {
   const text = readFileSync(file, "utf8");
   const rel = path.relative(ROOT, file);
+  // The plugin directory requires one disclosure: which companies run the
+  // models that write the deck. It lives under "## AI models" and is the only
+  // place vendor names are allowed.
+  let disclosure = false;
   text.split("\n").forEach((line, i) => {
+    if (/^#{1,6}\s/.test(line)) disclosure = /^##\s+AI models\s*$/.test(line);
     const stripped = line.replace(HOST_AGENTS, "");
-    if (VENDOR.test(stripped)) fail(`${rel}:${i + 1}: names a vendor or model: ${line.trim().slice(0, 90)}`);
+    if (!disclosure && VENDOR.test(stripped)) fail(`${rel}:${i + 1}: names a vendor or model: ${line.trim().slice(0, 90)}`);
     if (CURL_SH.test(line)) fail(`${rel}:${i + 1}: pipes curl into a shell`);
     if (KEY_SHAPED.test(line)) fail(`${rel}:${i + 1}: contains a key-shaped string`);
   });
