@@ -20,7 +20,7 @@ Then ask for a deck: "Make a 10-slide board update from q3-metrics.csv: revenue 
 
 ## AI models
 
-Claude does not write the deck. Kinsy's own service does, using AI models run by other companies: models from **Anthropic** and **OpenAI** plan the deck, edit slides and make pictures, and some requests go through **OpenRouter** to the model providers it works with (including Meta). Your brief and documents are sent to those models to produce the deck; under Kinsy's agreements with them they are not used to train models. The [privacy policy](https://kinsy.ai/privacy) lists each provider.
+Claude does not write the deck. Kinsy's own service does, using AI models run by other companies: models from **Anthropic** and **OpenAI** plan the deck, edit slides and illustrate them, and some requests go through **OpenRouter** to the model providers it works with (including Meta). Your brief and documents are sent to those models to produce the deck; under Kinsy's agreements with them they are not used to train models. The [privacy policy](https://kinsy.ai/privacy) lists each provider.
 
 ## Credits
 
