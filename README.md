@@ -54,6 +54,8 @@ plugins/kinsy/                 the plugin: text and images only, so plugin direc
   .claude-plugin/plugin.json   Claude Code plugin manifest
   plugin.json                  portable Agent Plugins manifest (Codex reads this one)
   .mcp.json                    connects Kinsy's remote MCP server
+  mcp.json                     the same server for Agent Plugins clients (address only)
+chatgpt/mcp.json               the full manifest for the ChatGPT plugin upload (kept out of the plugin folder)
 .claude-plugin/marketplace.json  Claude Code marketplace (points at plugins/kinsy)
 .agents/plugins/marketplace.json Codex marketplace (same)
 cli/                           the kinsy CLI (TypeScript, published to npm as `kinsy-cli`; the command it installs is `kinsy`)

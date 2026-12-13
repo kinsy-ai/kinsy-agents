@@ -82,4 +82,4 @@ Edits spend credits (5, plus 10 if the slide gets a new picture), so run them on
 
 ## Without the CLI
 
-Three HTTPS calls do the same job: `POST /v1/decks`, `GET /v1/decks/{id}`, `GET /v1/decks/{id}/files/pptx`, each with `Authorization: Bearer $KINSY_API_KEY`. See https://kinsy.ai/docs/quickstart and [references/api.md](references/api.md). Every command and flag: [references/cli.md](references/cli.md).
+Three HTTPS calls do the same job: `POST /v1/decks`, `GET /v1/decks/{id}`, `GET /v1/decks/{id}/files/pptx`, each with `Authorization: Bearer ksy_live_…`. See https://kinsy.ai/docs/quickstart and [references/api.md](references/api.md). Every command and flag: [references/cli.md](references/cli.md).

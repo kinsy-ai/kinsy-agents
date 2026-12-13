@@ -3,22 +3,7 @@
   "mcpServers": {
     "kinsy": {
       "type": "streamable-http",
-      "url": "https://mcp.kinsy.ai/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": {
-              "mode": "cimd"
-            },
-            "defaultScopes": [
-              "decks",
-              "offline_access"
-            ],
-            "resource": "https://mcp.kinsy.ai/mcp"
-          }
-        }
-      }
+      "url": "https://mcp.kinsy.ai/mcp"
     }
   }
 }
