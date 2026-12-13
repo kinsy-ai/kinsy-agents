@@ -27,8 +27,8 @@ Base URL `https://kinsy.ai/v1`. Every call except the catalogues, the spec and t
 ## Three calls, no CLI
 
 ```bash
-curl -s -X POST https://kinsy.ai/v1/decks -H "Authorization: Bearer $KINSY_API_KEY" \
+curl -s -X POST https://kinsy.ai/v1/decks -H "Authorization: Bearer ksy_live_…" \
   -H "Content-Type: application/json" -d '{"brief": "…", "slides": 10}'            # → deck_id
-curl -s https://kinsy.ai/v1/decks/$DECK -H "Authorization: Bearer $KINSY_API_KEY"   # until .status == "done"
-curl -L -o deck.pptx https://kinsy.ai/v1/decks/$DECK/files/pptx -H "Authorization: Bearer $KINSY_API_KEY"
+curl -s https://kinsy.ai/v1/decks/$DECK -H "Authorization: Bearer ksy_live_…"   # until .status == "done"
+curl -L -o deck.pptx https://kinsy.ai/v1/decks/$DECK/files/pptx -H "Authorization: Bearer ksy_live_…"
 ```

@@ -124,6 +124,18 @@ if (mcpJson) {
   if (k?.headers) fail(".mcp.json must not carry headers: the client signs in through OAuth");
 }
 
+// The Claude directory refuses the folder when mcp.json carries another
+// tool's sign-in settings or when examples read a key from the environment
+// (refused 5 and 13 Dec 2026). The full manifest for the ChatGPT upload lives in chatgpt/.
+const portableMcp = readJson("plugins/kinsy/mcp.json");
+if (portableMcp) {
+  const raw = JSON.stringify(portableMcp);
+  if (/oauth|extensions|\$\{/.test(raw)) fail("plugins/kinsy/mcp.json must hold only the server type and address (sign-in settings go in chatgpt/mcp.json)");
+}
+for (const f of ["plugins/kinsy/skills/kinsy/SKILL.md", "plugins/kinsy/skills/kinsy/references/api.md", "plugins/kinsy/skills/kinsy/references/cli.md", "plugins/kinsy/README.md"]) {
+  if (/\$\{?KINSY_API_KEY/.test(readFileSync(path.join(ROOT, f), "utf8"))) fail(`${f}: write the key as ksy_live_… in examples, not $KINSY_API_KEY`);
+}
+
 // The plugin folder is what the plugin directory scans. From an organisation
 // that is not Verified it accepts only text and images, so anything else in
 // plugins/kinsy (a script, a lockfile, a binary) refuses the whole version.
