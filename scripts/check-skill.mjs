@@ -71,6 +71,23 @@ if (!existsSync(SKILL)) {
     // Plugin directories refuse anything that points the user at a purchase.
     if (/checkout_url|top.?up|pricing/i.test(body)) fail("SKILL.md points at a purchase (checkout_url, top-up or pricing)");
   }
+  // The /kinsy:deck command is a second skill: same portable frontmatter, same copy rules.
+  const DECK = path.join(PLUGIN, "skills", "deck", "SKILL.md");
+  if (!existsSync(DECK)) fail("skills/deck/SKILL.md missing (the /kinsy:deck command)");
+  else {
+    const d = scanCopy(DECK);
+    const dm = d.match(/^---\n([\s\S]*?)\n---\n/);
+    if (!dm) fail("skills/deck/SKILL.md has no frontmatter");
+    else {
+      for (const k of dm[1].split("\n").filter((l) => /^[A-Za-z-]+:/.test(l)).map((l) => l.split(":")[0])) if (!PORTABLE_KEYS.has(k)) fail(`skills/deck: frontmatter key "${k}" is not one of the six portable fields`);
+      if ((dm[1].match(/^name:\s*(.+)$/m) ?? [])[1]?.trim() !== "deck") fail("skills/deck: frontmatter name must be deck");
+      const dd = (dm[1].match(/^description:\s*(.+)$/m) ?? [])[1]?.trim() ?? "";
+      if (!dd || dd.length > 1024) fail("skills/deck: description missing or over 1024 chars");
+      const db = d.slice(dm[0].length);
+      if (!/not have enough credits, say so and stop/.test(db)) fail("skills/deck never says what to do without credits (say so and stop)");
+      if (/checkout_url|top.?up|pricing/i.test(db)) fail("skills/deck points at a purchase");
+    }
+  }
   const refs = path.join(SKILL_DIR, "references");
   if (existsSync(refs)) for (const f of readdirSync(refs)) if (f.endsWith(".md")) scanCopy(path.join(refs, f));
 }
@@ -132,7 +149,7 @@ if (portableMcp) {
   const raw = JSON.stringify(portableMcp);
   if (/oauth|extensions|\$\{/.test(raw)) fail("plugins/kinsy/mcp.json must hold only the server type and address (sign-in settings go in chatgpt/mcp.json)");
 }
-for (const f of ["plugins/kinsy/skills/kinsy/SKILL.md", "plugins/kinsy/skills/kinsy/references/api.md", "plugins/kinsy/skills/kinsy/references/cli.md", "plugins/kinsy/README.md"]) {
+for (const f of ["plugins/kinsy/skills/deck/SKILL.md", "plugins/kinsy/skills/kinsy/SKILL.md", "plugins/kinsy/skills/kinsy/references/api.md", "plugins/kinsy/skills/kinsy/references/cli.md", "plugins/kinsy/README.md"]) {
   if (/\$\{?KINSY_API_KEY/.test(readFileSync(path.join(ROOT, f), "utf8"))) fail(`${f}: write the key as ksy_live_… in examples, not $KINSY_API_KEY`);
 }
 

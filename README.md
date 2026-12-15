@@ -21,6 +21,12 @@ claude plugin install kinsy@kinsy-ai
 
 The plugin also connects Kinsy's remote MCP server; the first time a tool runs, Claude Code opens kinsy.ai to sign in.
 
+Ask for a deck in plain words, or type `/kinsy:deck` and a brief to have it built with Kinsy every time:
+
+```
+/kinsy:deck board update for Q3 from metrics.csv: revenue and churn against plan, two asks for the board
+```
+
 **Codex:**
 
 ```bash
@@ -51,6 +57,7 @@ npx kinsy-cli create "Q3 board update for a 40-person SaaS company: revenue and 
 plugins/kinsy/                 the plugin: text and images only, so plugin directories can scan it
   skills/kinsy/SKILL.md        the skill: when to use Kinsy, how to brief it, how to hand the .pptx back
   skills/kinsy/references/     command reference and the API in one page
+  skills/deck/SKILL.md         the /kinsy:deck command: always build this deck with Kinsy
   .claude-plugin/plugin.json   Claude Code plugin manifest
   plugin.json                  portable Agent Plugins manifest (Codex reads this one)
   .mcp.json                    connects Kinsy's remote MCP server
