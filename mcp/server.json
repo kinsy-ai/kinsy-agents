@@ -3,7 +3,7 @@
   "name": "ai.kinsy/mcp-server",
   "title": "Kinsy",
   "description": "Finished, editable PowerPoint (.pptx) decks from a brief and your documents",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "websiteUrl": "https://kinsy.ai/docs/mcp",
   "repository": {
     "url": "https://github.com/kinsy-ai/kinsy-agents",
@@ -11,7 +11,13 @@
     "subfolder": "mcp"
   },
   "icons": [
-    { "src": "https://kinsy.ai/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }
+    {
+      "src": "https://kinsy.ai/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
   ],
   "remotes": [
     {
@@ -20,8 +26,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "A Kinsy API key from Settings → API keys at kinsy.ai, as \"Bearer ksy_live_…\"",
-          "isRequired": true,
+          "description": "Optional. Clients that support OAuth sign in at kinsy.ai and send nothing here. Other clients send a Kinsy API key from Settings → API keys at kinsy.ai, as \"Bearer ksy_live_…\"",
+          "isRequired": false,
           "isSecret": true
         }
       ]
