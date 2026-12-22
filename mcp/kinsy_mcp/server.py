@@ -308,6 +308,10 @@ def build_server(api: KinsyApi, *, token_provider: Callable[[], str | None] | No
     server = MCPServer(
         "Kinsy", title="Kinsy", version=__version__, instructions=INSTRUCTIONS,
         website_url="https://kinsy.ai/docs/mcp",
+        # No subscriptions/listen stream (protocol 2026-07-28): the tool list
+        # never changes, so the stream carried nothing, and every one stayed
+        # open on keepalive pings until Cloud Run cut it at its 600 s timeout.
+        subscriptions=False,
         token_verifier=KinsyTokenVerifier(api),
         auth=AuthSettings(issuer_url=ISSUER, resource_server_url=RESOURCE,
                           service_documentation_url="https://kinsy.ai/docs/mcp",

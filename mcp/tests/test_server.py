@@ -82,6 +82,29 @@ async def test_good_key_lists_six_tools_over_http():
     assert names == TOOLS
 
 
+async def test_a_listen_request_is_refused_at_once_and_never_held_open():
+    """The 2026-07-28 listen stream stays open for as long as the platform
+    allows; this server has nothing to announce on it, so it does not offer it."""
+    api = KinsyApi("https://api.test", transport=FakeApi({}).transport)
+    app = srv.create_app(api)
+    version = "2026-07-28"
+    meta = {"io.modelcontextprotocol/protocolVersion": version,
+            "io.modelcontextprotocol/clientInfo": {"name": "test", "version": "1"},
+            "io.modelcontextprotocol/clientCapabilities": {}}
+    headers = {**ACCEPT, "Authorization": f"Bearer {GOOD}", "MCP-Protocol-Version": version}
+    async with app.router.lifespan_context(app):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://mcp.kinsy.ai") as h:
+            with anyio.fail_after(5):
+                listen = await h.post("/mcp", headers={**headers, "Mcp-Method": "subscriptions/listen"}, json={
+                    "jsonrpc": "2.0", "id": 1, "method": "subscriptions/listen",
+                    "params": {"notifications": {"toolsListChanged": True}, "_meta": meta}})
+                tools = await h.post("/mcp", headers={**headers, "Mcp-Method": "tools/list"}, json={
+                    "jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {"_meta": meta}})
+    assert listen.status_code == 404, listen.text
+    assert rpc(listen)["error"]["code"] == -32601
+    assert {t["name"] for t in rpc(tools)["result"]["tools"]} == TOOLS
+
+
 async def test_tool_call_over_http_forwards_the_callers_own_key():
     fake = FakeApi({"GET /v1/decks/deck-1": lambda r, n: status()})
     call = {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
