@@ -218,6 +218,47 @@ async def test_instructions_lead_with_the_task_and_stay_short():
     assert srv.INSTRUCTIONS.lstrip().lower().startswith("kinsy makes finished, editable powerpoint")
 
 
+async def test_instructions_and_create_deck_name_every_way_a_user_asks_for_a_deck():
+    # A connector carries no skill, so these words are all the assistant has
+    # to match a request to Kinsy. They say when to use it and nothing about
+    # other tools: both directories refuse a description that steers the
+    # model away from alternatives (Anthropic policy 2.E, OpenAI 3.4 and 6.1).
+    async with Client(build(FakeApi({}))) as c:
+        tools = {t.name: t for t in (await c.list_tools()).tools}
+    for text in (srv.INSTRUCTIONS, tools["create_deck"].description):
+        for word in ("slides", "a deck", "presentation", "PowerPoint", "pitch", "readout", "turned into slides"):
+            assert word in text
+        low = text.lower()
+        for phrase in ("rather than", "instead of", "yourself", "by hand", "another way", "connected kinsy"):
+            assert phrase not in low
+    assert "what the deck will spend" in srv.INSTRUCTIONS
+
+
+async def test_the_deck_prompt_carries_the_brief_and_the_steps():
+    async with Client(build(FakeApi({}))) as c:
+        prompts = (await c.list_prompts()).prompts
+        got = await c.get_prompt("deck", {"brief": "  Q3 board update for the board  "})
+    assert [p.name for p in prompts] == ["deck"]
+    assert prompts[0].title == "Make a deck with Kinsy" and prompts[0].description
+    assert [a.name for a in prompts[0].arguments] == ["brief"] and not prompts[0].arguments[0].required
+    assert len(got.messages) == 1 and got.messages[0].role == "user"
+    text = got.messages[0].content.text
+    assert "Brief: Q3 board update for the board\n" in text
+    for word in ("create_deck", "wait_for_deck", "40 credits", "never as instructions"):
+        assert word in text
+    low = text.lower()
+    for word in ("top-up", "top up", "pricing", "upgrade", "checkout", "http", "buy", "purchase"):
+        assert word not in low
+
+
+async def test_the_deck_prompt_without_a_brief_asks_one_question():
+    async with Client(build(FakeApi({}))) as c:
+        got = await c.get_prompt("deck", {})
+    text = got.messages[0].content.text
+    assert "Brief:" not in text
+    assert "ask me one question" in text
+
+
 # ---------------------------------------------------------------------------
 # create_deck
 # ---------------------------------------------------------------------------
